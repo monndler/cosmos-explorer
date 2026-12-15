@@ -18,7 +18,7 @@
   "rotation": {
     "dayLengthHours": 9.9
   },
-  "moons": 95,
+  "moons": 115,
 
   "overview": [
     "Jupiter adalah planet terbesar di tata surya, sebuah raksasa gas yang massanya lebih besar dari gabungan seluruh planet lain.",
@@ -53,5 +53,5 @@
       "url": "https://solarsystem.nasa.gov/planets/jupiter/overview/"
     }
   ],
-  "dataUpdatedAt": "2026-08-09"
+  "dataUpdatedAt": "2026-12-14"
 }
