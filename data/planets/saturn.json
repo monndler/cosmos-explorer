@@ -18,12 +18,12 @@
   "rotation": {
     "dayLengthHours": 10.7
   },
-  "moons": 146,
+  "moons": 293,
 
   "overview": [
     "Saturnus paling dikenal karena sistem cincinnya yang megah, tersusun dari jutaan partikel es dan batu berbagai ukuran.",
     "Seperti Jupiter, Saturnus adalah raksasa gas dengan kepadatan sangat rendah — lebih rendah dari air, menjadikannya planet paling 'ringan' di tata surya.",
-    "Saturnus memiliki puluhan bulan, termasuk Titan yang memiliki atmosfer tebal dan danau metana cair di permukaannya."
+    "Saturnus memiliki ratusan bulan yang sudah terkonfirmasi, termasuk Titan yang memiliki atmosfer tebal dan danau metana cair di permukaannya."
   ],
 
   "didYouKnow": [
@@ -47,5 +47,5 @@
       "url": "https://solarsystem.nasa.gov/planets/saturn/overview/"
     }
   ],
-  "dataUpdatedAt": "2026-08-09"
+  "dataUpdatedAt": "2026-12-14"
 }
