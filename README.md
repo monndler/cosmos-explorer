@@ -11,11 +11,23 @@
 
 *Situs belajar astronomi berbahasa Indonesia yang berbasis data dan sumber resmi NASA. Baca pelajaran singkat, kerjakan kuis, jelajahi tata surya secara interaktif, buka detail planet, dan bandingkan dua objek langit secara langsung.*
 
-[🚀 Live Demo](#) • [📖 Dokumentasi](#-api-documentation) • [🛠️ Panduan Setup](#-quick-start) • [🏗️ Arsitektur](#️-architecture)
+[🚀 Live Demo](https://cosmos-explorer-sable.vercel.app/) • [📖 Dokumentasi](#-api-documentation) • [🛠️ Panduan Setup](#-quick-start) • [🏗️ Arsitektur](#️-architecture)
 
 > Cosmos Explorer bukan situs resmi NASA.
 
 </div>
+
+---
+
+## 🖼️ Preview
+
+![Homepage](docs/home.png)
+
+![Tata Surya Interaktif](docs/explore.gif)
+
+| Compare | Kuis |
+|---------|------|
+| ![Compare](docs/compare.png) | ![Kuis](docs/quiz.png) |
 
 ---
 
@@ -76,7 +88,7 @@ Pastikan sudah terpasang:
 | **Node.js** | 18.18+ | [Download](https://nodejs.org/) | LTS direkomendasikan |
 | **pnpm** | 9.0+ | [Install](https://pnpm.io/installation) | Package manager (wajib, ini workspace pnpm) |
 | **Git** | 2.30+ | [Download](https://git-scm.com/) | Version control |
-| **NASA API Key** | — | [api.nasa.gov](https://api.nasa.gov) | Opsional. APOD tidak butuh key; disiapkan untuk API NASA lain di masa depan |
+| **NASA API Key** | — | [api.nasa.gov](https://api.nasa.gov) | Dibutuhkan untuk Asteroid Tracker (NeoWs). APOD tidak butuh key |
 
 ### Development Environment
 
@@ -92,7 +104,7 @@ Pastikan sudah terpasang:
 ### 1. Clone the Repository
 
 ```bash
-git clone <url-repo-kamu>
+git clone https://github.com/monndler/cosmos-explorer.git
 cd cosmos-explorer
 ```
 
@@ -102,7 +114,7 @@ cd cosmos-explorer
 pnpm install
 ```
 
-### 3. Setup Environment (opsional)
+### 3. Setup Environment (wajib untuk Asteroid Tracker)
 
 ```bash
 cp apps/web/.env.local.example apps/web/.env.local
@@ -165,11 +177,12 @@ cosmos-explorer/
 ├── 📁 apps/
 │   └── 📁 web/                       # Aplikasi Next.js
 │       ├── 📁 src/
-│       │   ├── 📁 app/               # Route (/, /learn, /explore, /compare, /api/apod)
+│       │   ├── 📁 app/               # Route (/, /learn, /explore, /compare, /missions, /api/apod, /api/neows)
 │       │   ├── 📁 components/        # Dikelompokkan per halaman
 │       │   │   ├── 📁 home/          # Hero, Featured, APOD, NasaDataHighlight
 │       │   │   ├── 📁 learn/         # CategoryCard, Quiz
 │       │   │   ├── 📁 explore/       # SolarSystemVisual
+│       │   │   ├── 📁 asteroids/      # Daftar asteroid dekat Bumi
 │       │   │   ├── 📁 compare/       # ComparisonTool, Table, SizeVisual
 │       │   │   └── 📁 planet-detail/ # Header, QuickFacts, Overview, dll.
 │       │   └── 📁 lib/               # Loader data planet, pelajaran, diagram tata surya
@@ -185,6 +198,7 @@ cosmos-explorer/
 ├── 📁 data/
 │   ├── 📁 planets/                   # Satu JSON per planet / planet katai
 │   ├── 📁 moons/                     # Data Bulan
+│   ├── 📁 missions/                  # missions.json
 │   └── 📁 lessons/                   # lessons.json (pelajaran + kuis)
 │
 ├── 📄 turbo.json
@@ -203,8 +217,8 @@ CelestialObject ──┬── PhysicalProperties
 
 Lesson ── QuizQuestion ── QuizChoice
 
-Mission        (tipe sudah ada, belum dipakai)
-NearEarthObject (tipe sudah ada, belum dipakai)
+Mission          (dipakai halaman /missions)
+NearEarthObject  (dipakai Asteroid Tracker)
 APODEntry      (hasil normalisasi dari NASA APOD API)
 ```
 
@@ -367,10 +381,10 @@ Jalankan dari root repo.
 - [x] Phase 2 — Design System (Tailwind preset, tipografi, komponen UI bersama)
 - [x] Phase 3 — Core Experience (Home, Learn, Explore, Detail Planet, Compare)
 - [x] Phase 4 — NASA Integration (APOD)
-- [ ] Phase 5 — Misi NASA (`/missions`) dan Near Earth Objects
+- [x] Phase 5 — Misi NASA (`/missions`) dan Near Earth Objects
 - [ ] Phase 6 — Konten lanjutan (Matahari, lengkapi Bumi, objek Deep Space, gambar objek)
 - [ ] Phase 7 — Quality: halaman not-found/error, favicon, metadata OG selesai; ESLint dan test belum
-- [ ] Phase 8 — Deployment
+- [x] Phase 8 — Deployment
 
 ### Prioritas Berikutnya
 
@@ -432,7 +446,6 @@ Mengikuti [Conventional Commits](https://www.conventionalcommits.org/):
 |---|---------|--------|
 | 4 | Belum ada ESLint config | `pnpm lint` meminta setup interaktif |
 | 5 | Belum ada test | `pnpm test` tidak menjalankan apa-apa |
-| 6 | Jumlah satelit Jupiter (95) dan Saturnus (146) kemungkinan sudah usang | Verifikasi ulang ke NASA/JPL sebelum publish |
 
 ### Common Issues
 
